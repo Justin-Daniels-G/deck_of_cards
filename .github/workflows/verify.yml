@@ -1,0 +1,14 @@
+name: Sampling checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check the distribution
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -pedantic deck_of_cards.cpp -o sample
+          ./sample
