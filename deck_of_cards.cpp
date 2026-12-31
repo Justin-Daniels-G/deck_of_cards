@@ -71,6 +71,14 @@ int main() {
     check(std::abs(replacement_mass - 1) < 1e-12);
     check(std::abs(mass - 1) < 1e-12 && std::abs(mean - 5) < 1e-12);
     check(std::abs(variance - 2.5 * 42 / 51) < 1e-12);
+    // Each trial either draws ten red cards or does not. Count variability
+    // across independent trials is binomial even though draws within one are dependent.
+    const double p_all_red = probability(sample_size);
+    const double expected_hits = trials * p_all_red;
+    const double hit_sd = std::sqrt(expected_hits * (1 - p_all_red));
+    check(std::abs(p_all_red - probability(0)) < 1e-12);
+    std::cout << "All-red trials: " << counts[sample_size]
+              << " (expected " << expected_hits << ", standard deviation " << hit_sd << ")\n";
     std::cout << "Mean red count: " << empirical_mean << " (expected 5)\n"
               << "Simulated variance: " << empirical_variance << '\n'
               << "Variance without replacement: " << variance

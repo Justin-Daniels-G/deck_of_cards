@@ -13,6 +13,10 @@ This revision of my 2017 undergraduate probability exercise compares **100,000 s
 
 If I put each card back, the chance of ten red cards is 1 in 1,024. Keeping the cards out drops it to about 1 in 2,978. The difference matters when estimating rare outcomes from a small population.
 
+### How much should the simulation vary?
+
+In 100,000 trials, expect about 34 all-red samples. The standard deviation of that count is about 5.8 trials. Seeing 36 in the example run is well within one standard deviation. The 10 draws in one sample are dependent, but the experiment reshuffles the full deck between trials. That makes the count of all-red samples across trials binomial with standard deviation √(np(1 − p)), where p is the exact probability of ten reds.
+
 The exact probability for k red cards is C(26, k) × C(26, 10 − k) / C(52, 10). The program prints all eleven outcomes. It checks total probability, symmetry, mean, variance, trial count and repeatability. The fixed seed reproduces a run within the same standard library. Different implementations of std::shuffle can give slightly different simulated values.
 
 ## Run
